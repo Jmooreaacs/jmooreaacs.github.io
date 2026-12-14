@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>RelicTrack — Relic hunting on your wrist</title>
+        <meta name="description" content="RelicTrack puts your hunt on your wrist: arrows to the nearest historic sites, live lidar and satellite maps, land ownership, base camp and pin drops — on Wear OS watches and Apple Watch.">
+        <meta property="og:title" content="RelicTrack — Relic hunting on your wrist">
+        <meta property="og:description" content="Arrows to the nearest historic sites, live maps and land ownership, right on your watch. For Wear OS and Apple Watch.">
+        <meta property="og:image" content="img/icon.png">
+        <link rel="icon" href="img/favicon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+        <style>:root { --bg: #0d0f0c; --panel: #161a14; --panel2: #1d2219; --line: #2a3024; --gold: #f0b82a; --gold2: #ffd76a; --text: #efe9da; --muted: #a9a48f; --green: #56ee80; --blue: #34b9ff; } * { box-sizing: border-box; } html { scroll-behavior: smooth; } body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; } a { color: var(--gold2); } img { max-width: 100%; display: block; } .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; } header.nav { position: sticky; top: 0; z-index: 10; background: rgba(13,15,12,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); } header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; } .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; } .brand img { width: 36px; height: 36px; } .nav a.link { color: var(--muted); text-decoration: none; margin-left: 22px; font-weight: 600; font-size: 15px; } .nav a.link:hover { color: var(--text); } @media (max-width:640px){ .nav a.link {  display: none; } } .hero { overflow: hidden; padding: 72px 0 40px; background: radial-gradient(900px 500px at 75% 30%,rgba(240,184,42,.12),transparent 60%); } .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; } @media (max-width:860px){ .hero .wrap {  grid-template-columns: 1fr; } } .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; } h1 { font-size: clamp(36px,6vw,60px); line-height: 1.05; margin: 10px 0 18px; font-weight: 800; } h1 span { color: var(--gold); } .lead { font-size: 19px; color: var(--muted); max-width: 34em; } .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 10px; } .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 16px; } .btn.primary { background: var(--gold); color: #1b1406; } .btn.primary:hover { background: var(--gold2); } .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--panel); } .btn.ghost:hover { border-color: var(--gold); } .btn small { display: block; font-weight: 600; font-size: 11px; opacity: .75; line-height: 1; } .btn b { display: block; line-height: 1.2; } .note { font-size: 13px; color: var(--muted); } .watches { position: relative; height: 560px; } .hw { position: absolute; } .hw.a { left: 4%; top: 0; z-index: 2; } .hw.b { right: 0; top: 150px; transform: rotate(8deg); } @media (max-width:860px){ .watches {  height: 470px; }  .hw.a {  left: 0; }  .hw.b {  top: 79px; } } .watch { position: absolute; border-radius: 50%; padding: 14px; background: linear-gradient(145deg,#3a3d36,#14160f); box-shadow: 0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #4a4d44; } .watch img { border-radius: 50%; background: #000; } .watch.a { width: 300px; left: 8%; top: 10px; z-index: 2; } .watch.b { width: 240px; right: 4%; top: 160px; transform: rotate(6deg); } @media (max-width:860px){ .watches {  height: 360px; }  .watch.a {  width: 240px;  left: 4%; }  .watch.b {  width: 190px;  right: 2%;  top: 140px; } } section { padding: 72px 0; border-top: 1px solid var(--line); } h2 { font-size: clamp(28px,4vw,40px); line-height: 1.15; margin: 0 0 12px; font-weight: 800; } .sub { color: var(--muted); max-width: 42em; margin: 0 0 36px; font-size: 18px; } .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; } @media (max-width:900px){ .features {  grid-template-columns: repeat(2,1fr); } } @media (max-width:560px){ .features {  grid-template-columns: 1fr; } } .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; } .card h3 { margin: 10px 0 6px; font-size: 18px; } .card p { margin: 0; color: var(--muted); font-size: 15px; } .dot { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; background: var(--panel2); border: 1px solid var(--line); } .show { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 64px; } .show:last-child { margin-bottom: 0; } .show.rev .shot { order: 2; } @media (max-width:860px){ .show {  grid-template-columns: 1fr; }  .show.rev .shot {  order: 0; } } .shot { display: flex; justify-content: center; } .shot .watch { position: relative; width: min(320px,80vw); } .show ul { padding-left: 20px; color: var(--muted); } .show li { margin: 6px 0; } .gallery { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; } @media (max-width:860px){ .gallery {  grid-template-columns: repeat(2,1fr); } } .gallery figure { margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; } .wt.g { --w: 200px; } @media (max-width:860px){ .wt.g {  --w: 150px; } } .gallery figure .ring { border-radius: 50%; padding: 8px; background: linear-gradient(145deg,#30332c,#121410); box-shadow: 0 14px 30px rgba(0,0,0,.5); } .gallery img { border-radius: 50%; background: #000; } .gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; } .compat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } @media (max-width:760px){ .compat {  grid-template-columns: 1fr; } } .compat .card h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; } .compat ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); } .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; } @media (max-width:760px){ .steps {  grid-template-columns: 1fr; } } .steps .card::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #1b1406; font-weight: 800; } details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; } summary { cursor: pointer; font-weight: 700; } details p { color: var(--muted); margin: 10px 0 0; } .final { text-align: center; background: radial-gradient(700px 300px at 50% 0,rgba(240,184,42,.14),transparent 70%); } .final .cta { justify-content: center; } .trial { display: inline-block; margin: 26px auto 0; padding: 20px 34px; border: 2px solid var(--gold); border-radius: 18px; background: rgba(240,184,42,.10); box-shadow: 0 0 40px rgba(240,184,42,.18); } .trial-big { font-size: clamp(24px,4vw,38px); font-weight: 800; color: var(--gold); letter-spacing: -.01em; line-height: 1.15; } .trial-sub { margin-top: 6px; font-size: clamp(17px,2.4vw,22px); font-weight: 700; color: #fff; } footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 13px; } footer p { margin: 6px 0; } /* realistic watch: strap + metal case + bezel with ticks + crown buttons */.wt { --w: 300px; width: var(--w); display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 28px 40px rgba(0,0,0,.65)); } .wt .strap { width: calc(var(--w)*.56); height: calc(var(--w)*.62); position: relative; background: repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),
+    linear-gradient(90deg,#0b0c0a,#262822 18%,#30332c 50%,#262822 82%,#0b0c0a); } .wt .strap.top { border-radius: calc(var(--w)*.10) calc(var(--w)*.10) 6px 6px; margin-bottom: calc(var(--w)*-.16); clip-path: polygon(4% 0,96% 0,100% 100%,0 100%); } .wt .strap.bot { border-radius: 6px 6px calc(var(--w)*.10) calc(var(--w)*.10); margin-top: calc(var(--w)*-.16); clip-path: polygon(0 0,100% 0,96% 100%,4% 100%); } .wt .strap.bot::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); top: 58%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: #070807; box-shadow: 0 calc(var(--w)*.075) 0 #070807,0 calc(var(--w)*-.075) 0 #070807; } .wt .case { position: relative; z-index: 1; width: var(--w); aspect-ratio: 1; border-radius: 50%; padding: 5%; background: radial-gradient(circle at 30% 25%,#d9dcd6 0,#9a9e97 22%,#5d615a 48%,#2f322d 70%,#7e827a 88%,#3a3d37 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18),inset 0 -6px 14px rgba(0,0,0,.5); } .wt .case::before, .wt .case::after { content: ""; position: absolute; right: -3.2%; width: 5%; height: 12%; border-radius: 6px; background: linear-gradient(90deg,#4c4f49,#a4a8a0 55%,#5a5d56); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); } .wt .case::before { top: 26%; } .wt .case::after { top: 62%; } .wt .bezel { border-radius: 50%; padding: 6.5%; height: 100%; background: radial-gradient(circle,transparent 62%,#141512 62.5%),
+    repeating-conic-gradient(from -1deg,#c9ccc4 0 2deg,transparent 2deg 30deg),
+    repeating-conic-gradient(from -.4deg,#6f736b 0 .8deg,transparent .8deg 6deg),
+    #141512; box-shadow: inset 0 0 0 2px #050505,inset 0 0 18px rgba(0,0,0,.9); } .wt .bezel img { width: 100%; height: 100%; border-radius: 50%; background: #000; box-shadow: 0 0 0 3px #050505; } .wt.sm { --w: 200px; } @media (max-width:860px){ .wt {  --w: 240px; }  .wt.sm {  --w: 160px; } } .mock { width: 320px; height: auto; filter: drop-shadow(0 26px 36px rgba(0,0,0,.7)) drop-shadow(0 0 1px rgba(255,255,255,.25)); } .mock.sm { width: 230px; } .gallery img.mock { border-radius: 0; background: none; } .mock.g { width: 210px; } @media (max-width:860px){ .mock {  width: 260px; }  .mock.sm {  width: 180px; }  .mock.g {  width: 150px; } } /* Dec 13: forest + beach scenery behind the whole page */body { background: #0d0f0c url(img/bg.jpg) center/cover fixed; background-image: image-set(url(img/bg.webp) type("image/webp"),url(img/bg.jpg) type("image/jpeg")); } body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg,rgba(8,10,8,.45),rgba(8,10,8,.70) 40%,rgba(8,10,8,.80)); pointer-events: none; } header.nav { background: rgba(10,12,9,.6); } .hero { background: none; } section { border-top: 1px solid rgba(255,255,255,.08); } .card, details { background: rgba(20,24,18,.72); backdrop-filter: blur(6px); border-color: rgba(255,255,255,.09); } .btn.ghost { background: rgba(20,24,18,.7); } .biglogo { display: flex; justify-content: center; padding: 28px 0 0; } .biglogo img { width: min(420px,78vw); filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); } .hero { padding-top: 10px; } .biglogo { margin-bottom: 70px; } @media (max-width:860px){ .biglogo {  margin-bottom: 44px; } } header.nav .wrap { justify-content: flex-end; } .final { background: none; } .phone { width: 240px; height: auto; filter: drop-shadow(0 26px 36px rgba(0,0,0,.7)); } .hw.a .phone { width: 290px; } .watches { height: 600px; } .hw.b { right: -8%; top: 79px; transform: none; } .phones { display: grid; grid-template-columns: repeat(3,minmax(0,280px)); justify-content: center; gap: 40px 56px; } .phones figure { margin: 0; text-align: center; } .phones .phone { width: 100%; } .phones figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; } @media (max-width:1000px){ .phones {  grid-template-columns: repeat(3,1fr);  gap: 28px; } } @media (max-width:560px){ .phones {  grid-template-columns: repeat(2,1fr); }  .hw.a .phone {  width: 220px; }  .watches {  height: 480px; }  .hw.b {  top: 16px;  right: -4%; } }  /* Dec 14: arm swings clockwise behind the hero, from upright to pointing right */ .hero { position: relative; --armh: clamp(237px, 37.6vw, 557px); padding-bottom: calc(var(--armh)*0.78 + 20px); } .hero > .biglogo, .hero > .wrap { position: relative; z-index: 1; } .hero h1, .hero .lead, .hero .eyebrow, .hero .note { text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); } .armbg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; } .armrig { position: absolute; height: var(--armh); aspect-ratio: 2900/780; left: calc(91% - var(--armh)*2900/780*0.4483); bottom: calc(15px - var(--armh)*0.11); transform-origin: 44.828% 50.417%; will-change: transform, opacity; -webkit-mask-image: linear-gradient(to right, transparent 31%, #000 40%); mask-image: linear-gradient(to right, transparent 31%, #000 40%); filter: drop-shadow(0 30px 34px rgba(0,0,0,.65)); opacity: 0; } .armrig img { width: 100%; height: 100%; display: block; max-width: none; } .armrig canvas { position: absolute; left: 69.5281%; top: 34.8163%; width: 7.8070%; height: 29.0261%; border-radius: 50%; transform: scaleX(-1); } /* Dec 14: 3-arrow screen and AREAS list take turns */ .swap { position: relative; } .swap .top { position: absolute; left: 0; top: 0; opacity: 0; animation: swapfade 9s ease-in-out infinite; } @keyframes swapfade { 0%, 28% { opacity: 0; } 33%, 83% { opacity: 1; } 88%, 100% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .swap .top { animation: none; } } /* Dec 14: second arm rises straight up the left side, fist first, then sinks back down */ .landshow { position: relative; } .landshow > div:not(.armstage2) { position: relative; z-index: 1; } .landshow h2, .landshow .sub, .landshow li, .landshow .eyebrow { text-shadow: 0 2px 10px rgba(0,0,0,.85); } .armstage2 { position: absolute; top: -170px; bottom: -150px; left: calc(50% - 50vw); width: 100vw; overflow: hidden; z-index: 0; pointer-events: none; container-type: size; } .armlift { position: absolute; inset: 0; transform: translateY(100%); } .armstage2.up .armlift { animation: armupdown 8s ease-in-out infinite alternate; } @keyframes armupdown { from { transform: translateY(100%); } to { transform: translateY(0); } } .armrig2 { --armh: clamp(237px, 37.6vw, 557px); --px: max(calc(var(--armh)*0.34 + 6px), calc(50% - 600px)); position: absolute; height: var(--armh); aspect-ratio: 2900/780; left: calc(var(--px) - var(--armh)*2900/780*0.44828); top: calc(30px + var(--armh)*2.02 - var(--armh)*0.50417); transform-origin: 44.828% 50.417%; transform: rotate(-90deg); filter: drop-shadow(0 30px 34px rgba(0,0,0,.65)); -webkit-mask-image: linear-gradient(to right, transparent 43%, #000 54%); mask-image: linear-gradient(to right, transparent 43%, #000 54%); } .armrig2 .armimg { width: 100%; height: 100%; display: block; max-width: none; } .scr2 { position: absolute; left: 69.5281%; top: 34.8163%; width: 7.8070%; height: 29.0261%; border-radius: 50%; overflow: hidden; background: #000; } .scr2 img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } .scr2 .lg { opacity: 0; } .armstage2.up .scr2 .lg { animation: lgfade 9s ease-in-out infinite; } @keyframes lgfade { 0%, 37% { opacity: 0; } 41%, 77% { opacity: 1; } 81%, 100% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .armstage2.up .armlift { animation: none; transform: none; } .armstage2.up .scr2 .lg { animation: none; } }</style>
+    </head>
+    <body>
+        <header class="nav">
+            <div class="wrap">
+                <nav>
+                    <a class="link" href="#app">The app</a>
+                    <a class="link" href="#watches">The watch</a>
+                    <a class="link" href="#faq">FAQ</a>
+                    <a class="btn primary" style="padding:9px 16px;margin-left:18px" href="#get">Get the app</a>
+                </nav>
+            </div>
+        </header>
+        <main id="top">
+            <section class="hero" style="border-top:0">
+                <div class="armbg" aria-hidden="true"><div class="armrig" id="armrig"><img src="img/arm.webp" alt=""><canvas id="armscreen" width="480" height="480"></canvas></div></div>
+                <div class="biglogo">
+                    <img src="img/logo.webp" alt="RelicTrack">
+                </div>
+                <div class="wrap">
+                    <div>
+                        <div class="eyebrow">Metal detecting · Relic hunting</div>
+                        <h1>Find the history.<br>Then <span>go find it</span>.</h1>
+                        <p class="lead">RelicTrack populates general Areas of interest like ghost towns, water sources, battlefields and historic markers.&nbsp; Using Relictrack tools you can add and create your own target Areas for personal hunts.&nbsp; RelicTrack&apos;s Guidance System will take you straight to each Area.&nbsp; Once you Arrive at an Area a large red X with a verbal notification and will mark it Arrived and the next closest targets automatically populate and update the search Arrows screens.</p>
+                        <div class="cta" id="get">
+                            <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.relictrack.fieldguide" target="_blank" rel="noopener"><span><small>Get it on</small><b>Google Play</b></span></a>
+                            <a class="btn ghost" href="https://apps.apple.com/us/app/relictrack/id6821776355" target="_blank" rel="noopener"><span><small>Download on the</small><b>App Store</b></span></a>
+                        </div>
+                        <p class="note">Android and iPhone · Wear OS 3+ watches (Galaxy Watch4 and newer, Pixel Watch) · Apple Watch</p>
+                    </div>
+                    <div class="watches" aria-hidden="true">
+                        <div class="hw a">
+                            <img class="phone" src="img/p-historic.webp" alt="">
+                        </div>
+                        <div class="hw b">
+                            <img class="mock sm" src="img/w-1-menu.webp" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="app">
+                <div class="wrap">
+                    <h2 style="text-align:center">Your research, maps and guide in one app</h2>
+                    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">Set a Base Camp and RelicTrack searches historic records around it, then shows every Area on the map with distance and direction.</p>
+                    <div class="phones">
+                        <figure>
+                            <img class="phone" src="img/p-start.webp" alt="Start screen">
+                            <figcaption>Save hunts and pick up anytime</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="phone" src="img/p-areas.webp" alt="Search sources and Areas list">
+                            <figcaption>Hundreds of Areas from historic sources</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="phone" src="img/p-arrows.webp" alt="Hunt arrows">
+                            <figcaption>Hunt mode arrows and distances</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="phone" src="img/p-historic.webp" alt="Historic map overlay">
+                            <figcaption>Historic map overlays</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="phone" src="img/p-map.webp" alt="Lidar map with Areas">
+                            <figcaption>Lidar map with your Areas</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="phone" src="img/p-popup.webp" alt="Area details">
+                            <figcaption>Details on every site</figcaption>
+                        </figure>
+                    </div>
+                    <div class="features" style="margin-top:44px">
+                        <div class="card">
+                            <div class="dot">🏚️</div>
+                            <h3>Finds historic sites</h3>
+                            <p>National Register sites, USGS place names, Ghost Towns, GeoNames, Water Sources, Bench Marks and more &#8212; found automatically around your Base Camp.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">🛰️</div>
+                            <h3>Lidar, satellite &amp; topo</h3>
+                            <p>Find old roads, foundations and cellar holes on high-resolution lidar hillshade, plus satellite, and street maps.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">📜</div>
+                            <h3>Historic map overlays</h3>
+                            <p>Lay old maps over today&apos;s ground and fade them in and out with the opacity slider to line up what used to be there. A historic map will be automatically downloaded when adding a new Base Camp.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">⛺</div>
+                            <h3>Base Camp anywhere</h3>
+                            <p>Start a hunt from a town name or GPS coordinates and RelicTrack does the rest.&nbsp; Base Camp and Targets can be moved by long press on the icon until they &quot;shake&quot; and then they are moveable.&nbsp; When the Base Camp moves new targets are populated in that new Area and Offline Maps are automatically downloaded as well.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">🏹</div>
+                            <h3>Hunt mode</h3>
+                            <p>Big arrows and distances to your Areas and your breadcrumb trail and a red X on every Area you&apos;ve reached.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">📶</div>
+                            <h3>Works offline</h3>
+                            <p>Download a hunt's maps before you go and keep hunting where there's no signal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="watches">
+                <div class="wrap">
+                    <div class="show">
+                        <div>
+                            <div class="eyebrow">Find your way</div>
+                            <h2>Three Areas. Three arrows. One glance.</h2>
+                            <p class="sub" style="margin-bottom:14px">The three closest sites each get their own color and arrow, so you always know your next move.</p>
+                            <ul>
+                                <li>Tap the edge for the full list of nearby Areas with distances and active pointers</li>
+                                <li>Single-arrow view for walking straight to the closest site</li>
+                                <li>Arrows follow your watch's compass in real time</li>
+                            </ul>
+                        </div>
+                        <div class="shot">
+                            <div class="swap">
+                                <img class="mock" src="img/w-4-three-areas.webp" alt="RelicTrack 3-arrow screen on a watch">
+                                <img class="mock top" src="img/w-6-areas-list.webp" alt="RelicTrack AREAS list on a watch">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="show rev">
+                        <div class="shot">
+                            <img class="mock" src="img/w-map-lidar.webp" alt="Lidar hillshade map on a watch">
+                        </div>
+                        <div>
+                            <div class="eyebrow">See the ground</div>
+                            <h2>Lidar on your wrist</h2>
+                            <p class="sub" style="margin-bottom:14px">Old roads, foundations and cellar holes stand out on high-resolution lidar hillshade. Switch layers with a tap.</p>
+                            <ul>
+                                <li>Lidar, satellite, topo and street layers</li>
+                                <li>Your breadcrumb trail and arrived sites drawn on the map</li>
+                                <li>Zoom from 3,000 ft out to 200 ft across</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="show landshow">
+                        <div class="armstage2" id="armstage2" aria-hidden="true">
+                        <div class="armlift"><div class="armrig2"><img class="armimg" src="img/arm.webp" alt="">
+                            <div class="scr2"><img src="img/scr-land.webp" alt=""><img class="lg" src="img/scr-legend.webp" alt=""></div>
+                        </div></div>
+                    </div>
+                        <div>
+                            <div class="eyebrow">Know where you stand</div>
+                            <h2>Land ownership at a glance</h2>
+                            <p class="sub" style="margin-bottom:14px">The Land map colors the ground by who manages it and shows the owner right where you're standing.</p>
+                            <ul>
+                                <li>Built-in legend for every land owner color</li>
+                                <li>Based on public BLM Surface Management data</li>
+                                <li>Always confirm land status before you detect or dig</li>
+                            </ul>
+                        </div>
+                        <div class="shot">
+                            <img class="mock" src="img/w-3-map-land.webp" alt="Land ownership map on a watch">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="wrap">
+                    <h2>A closer look</h2>
+                    <p class="sub">Real screens from RelicTrack on a Galaxy watch.</p>
+                    <div class="gallery">
+                        <figure>
+                            <img class="mock g" src="img/w-1-menu.webp" alt="">
+                            <figcaption>Main menu</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="mock g" src="img/w-5-arrow.webp" alt="">
+                            <figcaption>Lined up with a site</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="mock g" src="img/w-2-map-satellite.webp" alt="">
+                            <figcaption>Satellite map</figcaption>
+                        </figure>
+                        <figure>
+                            <img class="mock g" src="img/w-4-three-areas.webp" alt="">
+                            <figcaption>Three nearest Areas</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+            <section id="watch" style="border-top:0;padding-top:0">
+                <div class="wrap">
+                    <div class="features">
+                        <div class="card">
+                            <div class="dot">🧭</div>
+                            <h3>Arrows to the nearest sites</h3>
+                            <p>One big arrow to the closest Area, or three color-coded arrows at once, with live distances that update as you walk.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">🎯</div>
+                            <h3>Line it up</h3>
+                            <p>Point your wrist at a site and the screen switches to a big pointer with the name and distance — the same for Base Camp.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">🗺️</div>
+                            <h3>Live maps on the watch</h3>
+                            <p>Lidar hillshade, satellite, topo and street maps, centered on you, with your breadcrumb trail and every site marked.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">
+                                <img src="img/land.png" alt="" style="width:30px">
+                            </div>
+                            <h3>Land ownership</h3>
+                            <p>See who manages the ground you're on — BLM, Forest Service, State, private — with a color legend right on the watch.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">⛺</div>
+                            <h3>Base Camp &amp; pin drops</h3>
+                            <p>Move Base Camp to where you're standing, or drop a pin on a good spot, with a hold-to-confirm so you never do it by accident.</p>
+                        </div>
+                        <div class="card">
+                            <div class="dot">❌</div>
+                            <h3>Arrived alerts</h3>
+                            <p>Your watch buzzes when you reach a site, and the map marks it with a red X so you can see where you&apos;ve already been.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="wrap">
+                    <h2>Works with Wear OS and Apple Watch</h2>
+                    <p class="sub">The watch app requires the RelicTrack Phone App.</p>
+                    <div class="compat">
+                        <div class="card">
+                            <h3>⌚ Wear OS</h3>
+                            <ul>
+                                <li>Samsung Galaxy Watch4 and newer (Classic, Ultra, FE)</li>
+                                <li>Google Pixel Watch</li>
+                                <li>Other Wear OS 3+ watches</li>
+                                <li>Pairs with the RelicTrack app on an Android phone</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>⌚ Apple Watch</h3>
+                            <ul>
+                                <li>Pairs with the RelicTrack app on iPhone</li>
+                                <li>Arrows, Areas list, maps and Base Camp tools</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="wrap">
+                    <h2>Get started in minutes</h2>
+                    <p class="sub">No account needed.</p>
+                    <div class="steps">
+                        <div class="card">
+                            <h3>Install on your phone</h3>
+                            <p>Get RelicTrack from Google Play or the App Store, then add the watch app.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Create a hunt</h3>
+                            <p>Set your Base Camp by town name or coordinates and RelicTrack finds the historic sites around it.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Head out</h3>
+                            <p>Open RelicTrack on your watch and follow the arrows. Download maps ahead of time for places without signal.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="faq">
+                <div class="wrap">
+                    <h2>Questions</h2>
+                    <details>
+                        <summary>Does the watch work without my phone?</summary>
+                        <p>The watch is a companion: the phone app finds the sites, tracks your GPS and draws the maps, then sends them to the watch over Bluetooth. Keep the phone in your pocket with a hunt open.</p>
+                    </details>
+                    <details>
+                        <summary>Does it work without cell service?</summary>
+                        <p>Yes, as long as you download your hunt's maps before you go. Bluetooth between the phone and watch doesn't need a signal.</p>
+                    </details>
+                    <details>
+                        <summary>Which watches are supported?</summary>
+                        <p>Wear OS 3 and newer — Samsung Galaxy Watch4 and later and Google Pixel Watch — plus Apple Watch. Older Wear OS 2 and Tizen watches aren't supported.</p>
+                    </details>
+                    <details>
+                        <summary>How accurate is the land map?</summary>
+                        <p>It uses public BLM land data, which is a general reference and not a legal survey. Boundaries can be off, so always confirm land status and get permission before you detect or dig.</p>
+                    </details>
+                </div>
+            </section>
+            <section class="final">
+                <div class="wrap">
+                    <img src="img/icon.png" alt="" style="width:96px;margin:0 auto 16px">
+                    <h2>Hunt smarter. Look down less.</h2>
+                    <p class="sub" style="margin:0 auto 10px">RelicTrack for Wear OS and Apple Watch.</p>
+                    <div class="cta">
+                        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.relictrack.fieldguide" target="_blank" rel="noopener"><span><small>Get it on</small><b>Google Play</b></span></a>
+                        <a class="btn ghost" href="https://apps.apple.com/us/app/relictrack/id6821776355" target="_blank" rel="noopener"><span><small>Download on the</small><b>App Store</b></span></a>
+                    </div>
+                    <div class="trial">
+                        <div class="trial-big">Download 7 day free trial!!!</div>
+                        <div class="trial-sub">No Subscription</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap">
+                <p>© 2026 RelicTrack.</p>
+                <p>Land ownership data is for general reference only and may be inaccurate or out of date. Always follow local laws and get permission before metal detecting. Detecting is prohibited in National Parks and many protected areas.</p>
+                <p>Google Play, Wear OS and Pixel are trademarks of Google LLC. Apple Watch and App Store are trademarks of Apple Inc. Galaxy Watch is a trademark of Samsung Electronics. RelicTrack is not affiliated with these companies.</p>
+            </div>
+        </footer>
+    <script>
+/* Arm sweep: the watch shows the 3-arrow screen; at the right side it lines up with Barn and shows the big pointer. */
+(function(){
+  var rig=document.getElementById('armrig'), cv=document.getElementById('armscreen');
+  if(!rig||!cv) return;
+  var g=cv.getContext('2d'), stage=rig.parentNode;
+  var AREAS=[{n:'Ridge',f:75,b:35,c:'#ffffff'},{n:'Barn',f:124,b:-90,c:'#56ee80'},{n:'Tree',f:133,b:-45,c:'#34b9ff'}];
+  var FM=34*240/412, FL=48*240/412, FXL=68*240/412, FONT='Inter,Roboto,system-ui,sans-serif';
+  var SEG_FROM=6,SEG_TO=110,TIP_R=116,TIP_LEN=10,TIP_HALF=7,SEG_PAD=6,SEG_INNER=14,LBL_SAFE_R=100;
+  var WX=0.76192, locked=false;
+  function wrap(a){a=(a+540)%360-180;return a;}
+  function lblMax(ux,uy,hw,hh){var lo=0,hi=LBL_SAFE_R;for(var k=0;k<14;k++){var r=(lo+hi)/2,cx=Math.abs(ux)*r+hw,cy=Math.abs(uy)*r+hh;if(cx*cx+cy*cy<=LBL_SAFE_R*LBL_SAFE_R)lo=r;else hi=r;}return lo;}
+  function spread(L){
+    for(var pass=0;pass<40;pass++){
+      var moved=false;
+      for(var a=0;a<L.length;a++)for(var b=a+1;b<L.length;b++){
+        var A=L[a],B=L[b],dx=B.x-A.x,dy=B.y-A.y,ox=(A.w+B.w)/2+1-Math.abs(dx),oy=(A.h+B.h)/2+1-Math.abs(dy),sg;
+        if(ox<=0||oy<=0) continue; moved=true;
+        if(oy<=ox){sg=dy>=0?1:-1;A.y-=sg*oy/2;B.y+=sg*oy/2;} else {sg=dx>=0?1:-1;A.x-=sg*ox/2;B.x+=sg*ox/2;}
+      }
+      L.forEach(function(l){
+        var hw=l.w/2,hh=l.h/2,t,nx,ny,d;
+        for(t=0;t<20;t++){nx=Math.max(Math.abs(l.x)-hw,0);ny=Math.max(Math.abs(l.y)-hh,0);if(nx*nx+ny*ny>=26*26)break;
+          d=Math.hypot(l.x,l.y);l.x+=(d>.001?l.x/d:l.ux)*2;l.y+=(d>.001?l.y/d:l.uy)*2;moved=true;}
+        for(t=0;t<20;t++){nx=Math.abs(l.x)+hw;ny=Math.abs(l.y)+hh;if(nx*nx+ny*ny<=LBL_SAFE_R*LBL_SAFE_R)break;l.x*=.95;l.y*=.95;}
+      });
+      if(!moved) break;
+    }
+  }
+  function arrows(off){
+    g.font='700 '+FM+'px '+FONT; g.textAlign='center'; g.textBaseline='middle';
+    var lh=FM*1.1, L=[];
+    AREAS.forEach(function(a){
+      var ang=wrap(a.b-off)*Math.PI/180, ux=Math.sin(ang), uy=-Math.cos(ang), d=a.f+' ft';
+      var w=Math.max(g.measureText(a.n).width,g.measureText(d).width)+4, h=lh*2+1, hw=w/2, hh=h/2;
+      var r=Math.min(SEG_FROM+SEG_INNER+SEG_PAD+hw*Math.abs(ux)+hh*Math.abs(uy), lblMax(ux,uy,hw,hh));
+      L.push({a:a,d:d,ux:ux,uy:uy,x:ux*r,y:uy*r,w:w,h:h});
+    });
+    spread(L);
+    L.forEach(function(l){
+      var cuts=[];
+      L.forEach(function(q){
+        var hw=q.w/2+SEG_PAD, hh=q.h/2+SEG_PAD, t0=-1e9, t1=1e9, hit=true, A, B;
+        if(Math.abs(l.ux)<1e-4){ if(Math.abs(q.x)>hw) hit=false; } else { A=(q.x-hw)/l.ux; B=(q.x+hw)/l.ux; t0=Math.max(t0,Math.min(A,B)); t1=Math.min(t1,Math.max(A,B)); }
+        if(Math.abs(l.uy)<1e-4){ if(Math.abs(q.y)>hh) hit=false; } else { A=(q.y-hh)/l.uy; B=(q.y+hh)/l.uy; t0=Math.max(t0,Math.min(A,B)); t1=Math.min(t1,Math.max(A,B)); }
+        if(hit&&t0<t1&&t1>SEG_FROM&&t0<SEG_TO) cuts.push([t0,t1]);
+      });
+      cuts.sort(function(p,q){return p[0]-q[0];});
+      g.strokeStyle=l.a.c; g.lineWidth=6; g.lineCap='butt';
+      var at=SEG_FROM;
+      for(var k=0;k<=cuts.length;k++){
+        var end=k<cuts.length?Math.min(cuts[k][0],SEG_TO):SEG_TO;
+        if(end-at>=4){g.beginPath();g.moveTo(120+l.ux*at,120+l.uy*at);g.lineTo(120+l.ux*end,120+l.uy*end);g.stroke();}
+        if(k<cuts.length) at=Math.max(at,cuts[k][1]);
+        if(at>=SEG_TO) break;
+      }
+      var bx=120+l.ux*(TIP_R-TIP_LEN), by=120+l.uy*(TIP_R-TIP_LEN);
+      g.lineWidth=5; g.lineJoin='miter'; g.beginPath();
+      g.moveTo(bx-l.uy*TIP_HALF,by+l.ux*TIP_HALF); g.lineTo(120+l.ux*TIP_R,120+l.uy*TIP_R); g.lineTo(bx+l.uy*TIP_HALF,by-l.ux*TIP_HALF); g.stroke();
+      g.fillStyle=l.a.c;
+      g.fillText(l.a.n,120+l.x,120+l.y-lh/2); g.fillText(l.d,120+l.x,120+l.y+lh/2);
+    });
+    g.fillStyle='#ffe2a0'; g.beginPath(); g.arc(120,120,4,0,7); g.fill();
+  }
+  function bigPointer(a){
+    var cx=120,cy=78,s=56;
+    g.fillStyle='#fff'; g.strokeStyle='#fff'; g.lineWidth=10; g.lineJoin='round';
+    g.beginPath(); g.moveTo(cx,cy-s+6); g.lineTo(cx+s*0.78-5,cy+s*0.70-3); g.lineTo(cx-s*0.78+5,cy+s*0.70-3); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.arc(cx,cy+s*0.72,s*0.20,0,7); g.fill();
+    g.textAlign='center'; g.textBaseline='middle';
+    g.font='700 '+FL+'px '+FONT; g.fillText(a.n,120,160);
+    g.font='700 '+FXL+'px '+FONT; g.fillText(a.f+' ft',120,200);
+  }
+  function screen(off){
+    g.setTransform(cv.width/240,0,0,cv.height/240,0,0);
+    g.fillStyle='#000'; g.fillRect(0,0,240,240);
+    g.translate(120,120); g.rotate(-Math.PI/2); g.translate(-120,-120);   /* like the Galaxy watch: up = toward the hand */
+    var barn=AREAS[1], rel=Math.abs(wrap(barn.b-off));
+    locked = locked ? rel<=7 : rel<=5;
+    if(locked) bigPointer(barn); else arrows(off);
+  }
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  var T=9.0, t0=performance.now(), running=true, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(p,op){
+    rig.style.transform='rotate('+(90-90*p).toFixed(2)+'deg) scaleX(-1)';   /* mirrored: starts upright on the right, turns left */
+    rig.style.opacity=op;
+  }
+  function frame(now){
+    if(!running) return;
+    var t=((now-t0)/1000)%T, p, op=1;
+    if(t<0.6){p=0;op=t/0.6;}
+    else if(t<5.6){p=ease((t-0.6)/5);}
+    else if(t<8.3){p=1;}
+    else {p=1;op=1-(t-8.3)/0.7;}
+    if(t<0.05) locked=false;
+    place(p,op);
+    screen(-90*p);
+    requestAnimationFrame(frame);
+  }
+  if(reduce){ place(1,1); screen(-90); return; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      var vis=e[0].isIntersecting;
+      if(vis&&!running){running=true;t0=performance.now();requestAnimationFrame(frame);} else if(!vis) running=false;
+    }).observe(stage);
+  }
+  requestAnimationFrame(frame);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){});
+})();
+</script>
+<script>
+/* second arm: rise from the left when it scrolls into view */
+(function(){var st=document.getElementById('armstage2');if(!st)return;
+  if(!('IntersectionObserver' in window)){st.classList.add('up');return;}
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){st.classList.add('up');o.disconnect();}},{threshold:0.05}).observe(st);
+})();
+</script>
+</body>
+</html>
